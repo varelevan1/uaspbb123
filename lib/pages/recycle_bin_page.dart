@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/contact.dart';
 import '../services/firestore_service.dart';
+import 'dialer_page.dart';
+import 'about_page.dart';
 
 class RecycleBinPage extends StatelessWidget {
   final FirestoreService _firestoreService = FirestoreService();
@@ -12,8 +14,9 @@ class RecycleBinPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Recycle Bin'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.green,
         foregroundColor: Colors.white,
+        automaticallyImplyLeading: false,
         actions: [
           IconButton(
             icon: const Icon(Icons.delete_forever),
@@ -221,7 +224,46 @@ class RecycleBinPage extends StatelessWidget {
             },
           );
         },
-      ),
-    );
+      ),      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: 2,
+        onTap: (index) {
+          if (index == 0) {
+            Navigator.pushNamedAndRemoveUntil(context, '/home', (_) => false);
+          } else if (index == 1) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const DialerPage()),
+            );
+          } else if (index == 2) {
+            // Already on recycle bin
+          } else if (index == 3) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const AboutPage()),
+            );
+          }
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Beranda',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.dialpad),
+            label: 'Keypad',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.delete_outline),
+            label: 'Recycle Bin',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.info_outline),
+            label: 'Tentang',
+          ),
+        ],
+        selectedItemColor: Colors.green,
+        unselectedItemColor: Colors.grey,
+        type: BottomNavigationBarType.fixed,
+      ),    );
   }
 }

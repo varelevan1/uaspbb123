@@ -13,7 +13,7 @@ class DetailContactPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Detail Kontak'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.green,
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(

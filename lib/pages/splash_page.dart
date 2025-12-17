@@ -1,24 +1,7 @@
 import 'package:flutter/material.dart';
-import 'home_page.dart';
 
-class SplashPage extends StatefulWidget {
+class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
-
-  @override
-  State<SplashPage> createState() => _SplashPageState();
-}
-
-class _SplashPageState extends State<SplashPage> {
-  @override
-  void initState() {
-    super.initState();
-    // Navigate to Home after 2 seconds
-    Future.delayed(const Duration(seconds: 2), () {
-      if (mounted) {
-        Navigator.pushReplacementNamed(context, '/home');
-      }
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +11,7 @@ class _SplashPageState extends State<SplashPage> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Colors.deepPurple, Colors.deepPurple.shade900],
+            colors: [Colors.green, Colors.green.shade900],
           ),
         ),
         child: Center(
@@ -82,10 +65,6 @@ class _SplashPageState extends State<SplashPage> {
                   ),
                 ),
               ),
-              const SizedBox(height: 40),
-              const CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-              ),
             ],
           ),
         ),
@@ -93,3 +72,4 @@ class _SplashPageState extends State<SplashPage> {
     );
   }
 }
+

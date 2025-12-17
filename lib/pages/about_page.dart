@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'dialer_page.dart';
+import 'recycle_bin_page.dart';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
@@ -8,18 +10,21 @@ class AboutPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Tentang Aplikasi'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.green,
         foregroundColor: Colors.white,
+        automaticallyImplyLeading: false,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+      body: Container(
+        color: const Color(0xFFFFFDD0), // Cream background
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             const SizedBox(height: 20),
             Icon(
               Icons.contacts_outlined,
               size: 80,
-              color: Colors.deepPurple,
+              color: Colors.green,
             ),
             const SizedBox(height: 20),
             const Text(
@@ -60,9 +65,17 @@ class AboutPage extends StatelessWidget {
                         height: 1.6,
                       ),
                     ),
-                    const SizedBox(height: 20),
-                    const Divider(),
-                    const SizedBox(height: 20),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     const Text(
                       'Fitur Utama',
                       style: TextStyle(
@@ -71,80 +84,86 @@ class AboutPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    _buildFeatureItem(
-                      Icons.add_circle_outline,
-                      'Tambah Kontak',
-                      'Mudah menambahkan kontak baru dengan informasi lengkap',
+                    const Row(
+                      children: [
+                        Icon(Icons.add_circle_outline, color: Colors.deepPurple),
+                        SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Tambah Kontak',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              Text('Mudah menambahkan kontak baru', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 12),
-                    _buildFeatureItem(
-                      Icons.list,
-                      'Daftar Kontak',
-                      'Lihat semua kontak Anda dalam satu layar yang rapi',
+                    const Row(
+                      children: [
+                        Icon(Icons.search, color: Colors.deepPurple),
+                        SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Cari Kontak',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              Text('Cari kontak dengan mudah', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 12),
-                    _buildFeatureItem(
-                      Icons.delete_outline,
-                      'Recycle Bin',
-                      'Pulihkan atau hapus kontak secara permanen',
+                    const Row(
+                      children: [
+                        Icon(Icons.delete_outline, color: Colors.deepPurple),
+                        SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Recycle Bin',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              Text('Pulihkan atau hapus kontak', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 12),
-                    _buildFeatureItem(
-                      Icons.cloud_outlined,
-                      'Sinkronisasi Cloud',
-                      'Data tersimpan di Firebase untuk keamanan maksimal',
+                    const Row(
+                      children: [
+                        Icon(Icons.cloud_outlined, color: Colors.deepPurple),
+                        SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Sinkronisasi Cloud',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              Text('Data tersimpan di Firebase', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
             ),
-            const SizedBox(height: 24),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Pembuat',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    const Row(
-                      children: [
-                        Icon(Icons.person, color: Colors.deepPurple),
-                        SizedBox(width: 12),
-                        Text(
-                          'Varel Evan',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    const Row(
-                      children: [
-                        Icon(Icons.calendar_today, color: Colors.deepPurple),
-                        SizedBox(width: 12),
-                        Text(
-                          'Dibuat: Desember 2025',
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -159,96 +178,87 @@ class AboutPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    _buildTechItem('Flutter', 'Framework UI'),
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Framework'),
+                        Text('Flutter', style: TextStyle(fontWeight: FontWeight.bold)),
+                      ],
+                    ),
                     const SizedBox(height: 8),
-                    _buildTechItem('Firebase', 'Backend & Database'),
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Database'),
+                        Text('Firebase', style: TextStyle(fontWeight: FontWeight.bold)),
+                      ],
+                    ),
                     const SizedBox(height: 8),
-                    _buildTechItem('Cloud Firestore', 'Real-time Database'),
-                    const SizedBox(height: 8),
-                    _buildTechItem('Dart', 'Programming Language'),
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Bahasa'),
+                        Text('Dart', style: TextStyle(fontWeight: FontWeight.bold)),
+                      ],
+                    ),
                   ],
                 ),
               ),
             ),
-            const SizedBox(height: 30),
+            const SizedBox(height: 20),
             const Text(
-              '© 2025 GetKontak. All rights reserved.',
+              'Dibuat oleh Varel Evan',
               style: TextStyle(
                 fontSize: 12,
                 color: Colors.grey,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 40),
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildFeatureItem(IconData icon, String title, String description) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, color: Colors.deepPurple, size: 24),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                description,
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey,
-                ),
-              ),
-            ],
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: 3,
+        onTap: (index) {
+          if (index == 0) {
+            Navigator.pushNamedAndRemoveUntil(context, '/home', (_) => false);
+          } else if (index == 1) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const DialerPage()),
+            );
+          } else if (index == 2) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => RecycleBinPage()),
+            );
+          } else if (index == 3) {
+            // Already on about
+          }
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Beranda',
           ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildTechItem(String title, String subtitle) {
-    return Row(
-      children: [
-        Container(
-          width: 8,
-          height: 8,
-          decoration: BoxDecoration(
-            color: Colors.deepPurple,
-            borderRadius: BorderRadius.circular(4),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.dialpad),
+            label: 'Keypad',
           ),
-        ),
-        const SizedBox(width: 12),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            Text(
-              subtitle,
-              style: const TextStyle(
-                fontSize: 12,
-                color: Colors.grey,
-              ),
-            ),
-          ],
-        ),
-      ],
+          BottomNavigationBarItem(
+            icon: Icon(Icons.delete_outline),
+            label: 'Recycle Bin',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.info_outline),
+            label: 'Tentang',
+          ),
+        ],
+        selectedItemColor: Colors.deepPurple,
+        unselectedItemColor: Colors.grey,
+        type: BottomNavigationBarType.fixed,
+      ),
     );
   }
 }

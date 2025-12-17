@@ -3,7 +3,9 @@ import '../models/contact.dart';
 import '../services/firestore_service.dart';
 
 class AddContactPage extends StatefulWidget {
-  const AddContactPage({super.key});
+  final String? initialPhone;
+  
+  const AddContactPage({super.key, this.initialPhone});
 
   @override
   State<AddContactPage> createState() => _AddContactPageState();
@@ -14,6 +16,14 @@ class _AddContactPageState extends State<AddContactPage> {
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
+  
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialPhone != null) {
+      _phoneController.text = widget.initialPhone!;
+    }
+  }
   final FirestoreService _firestoreService = FirestoreService();
   bool _isLoading = false;
 
@@ -75,7 +85,7 @@ class _AddContactPageState extends State<AddContactPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Tambah Kontak'),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: Colors.green,
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
@@ -88,7 +98,7 @@ class _AddContactPageState extends State<AddContactPage> {
               const Icon(
                 Icons.person_add,
                 size: 80,
-                color: Colors.deepPurple,
+                color: Colors.green,
               ),
               const SizedBox(height: 30),
               TextFormField(
@@ -161,7 +171,7 @@ class _AddContactPageState extends State<AddContactPage> {
               ElevatedButton(
                 onPressed: _isLoading ? null : _saveContact,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.deepPurple,
+                  backgroundColor: Colors.green,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
