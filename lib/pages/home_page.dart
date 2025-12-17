@@ -3,6 +3,8 @@ import '../models/contact.dart';
 import '../services/firestore_service.dart';
 import 'add_contact_page.dart';
 import 'recycle_bin_page.dart';
+import 'detail_contact_page.dart';
+import 'about_page.dart';
 
 class HomePage extends StatelessWidget {
   final FirestoreService _firestoreService = FirestoreService();
@@ -24,6 +26,16 @@ class HomePage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => RecycleBinPage()),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'Tentang',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AboutPage()),
               );
             },
           ),
@@ -74,7 +86,15 @@ class HomePage extends StatelessWidget {
                 ],
               ),
             );
-          }
+          }onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => DetailContactPage(contact: contact),
+                      ),
+                    );
+                  },
+                  
 
           return ListView.builder(
             itemCount: contacts.length,

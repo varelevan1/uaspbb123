@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
+import 'pages/splash_page.dart';
 import 'pages/home_page.dart';
+import 'pages/add_contact_page.dart';
+import 'pages/about_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,13 +20,19 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Aplikasi Kontak',
+      title: 'GetKontak',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: HomePage(),
+      home: const SplashPage(),
+      routes: {
+        '/splash': (context) => const SplashPage(),
+        '/home': (context) => HomePage(),
+        '/add': (context) => const AddContactPage(),
+        '/about': (context) => const AboutPage(),
+      },
     );
   }
 }
