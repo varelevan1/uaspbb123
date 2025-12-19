@@ -12,10 +12,11 @@ class AboutPage extends StatelessWidget {
         title: const Text('Tentang Aplikasi'),
         backgroundColor: Colors.green,
         foregroundColor: Colors.white,
+        // Disables default back button karena halaman ini masuk lewat bottom nav
         automaticallyImplyLeading: false,
       ),
       body: Container(
-        color: const Color(0xFFFFFDD0), // Cream background
+        color: const Color(0xFFFFFDD0), // Cream background untuk konsistensi tema
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
         child: Column(
@@ -221,6 +222,7 @@ class AboutPage extends StatelessWidget {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: 3,
         onTap: (index) {
+          // Routing manual untuk tiap tab supaya tidak membuat stack berulang
           if (index == 0) {
             Navigator.pushNamedAndRemoveUntil(context, '/home', (_) => false);
           } else if (index == 1) {

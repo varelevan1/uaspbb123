@@ -18,7 +18,7 @@ class _HomePageState extends State<HomePage> {
   final FirestoreService _firestoreService = FirestoreService();
   final TextEditingController _searchController = TextEditingController();
   final Set<String> _selectedContacts = {};
-  bool _isMultiSelectMode = false;
+  bool _isMultiSelectMode = false; // Flag mode pilih banyak untuk hapus semua
   String _searchQuery = '';
 
   @override
@@ -67,6 +67,7 @@ class _HomePageState extends State<HomePage> {
     );
 
     if (confirm == true) {
+      // Soft delete semua kontak terpilih ke recycle bin
       for (final contactId in _selectedContacts) {
         await _firestoreService.softDeleteContact(contactId);
       }
@@ -104,6 +105,7 @@ class _HomePageState extends State<HomePage> {
               ),
               tooltip: 'Toggle Tema',
               onPressed: () {
+                // Placeholder: tema belum diimplementasi, beri feedback ringan
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Fitur tema akan segera tersedia'),
@@ -125,7 +127,7 @@ class _HomePageState extends State<HomePage> {
                 controller: _searchController,
                 onChanged: (value) {
                   setState(() {
-                    _searchQuery = value.toLowerCase();
+                    _searchQuery = value.toLowerCase(); // Simpan query untuk filter realtime
                   });
                 },
                 decoration: InputDecoration(
@@ -151,7 +153,7 @@ class _HomePageState extends State<HomePage> {
             // Contacts List
             Expanded(
               child: StreamBuilder<List<Contact>>(
-                stream: _firestoreService.getActiveContacts(),
+                stream: _firestoreService.getActiveContacts(), // Reaktif: perubahan Firestore langsung muncul
                 builder: (context, snapshot) {
                   if (snapshot.hasError) {
                     return Center(
@@ -215,6 +217,7 @@ class _HomePageState extends State<HomePage> {
 
                       return GestureDetector(
                         onLongPress: () {
+                          // Long press mengaktifkan mode multi select
                           _toggleMultiSelect();
                           _toggleContactSelection(contact.id);
                         },
@@ -278,6 +281,7 @@ class _HomePageState extends State<HomePage> {
                                       color: Colors.red,
                                     ),
                                     onPressed: () async {
+                                      // Soft delete satuan dengan konfirmasi
                                       final confirm = await showDialog<bool>(
                                         context: context,
                                         builder: (context) => AlertDialog(
@@ -342,6 +346,7 @@ class _HomePageState extends State<HomePage> {
           FloatingActionButton(
             heroTag: 'add',
             onPressed: () {
+              // Buka halaman tambah kontak
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const AddContactPage()),

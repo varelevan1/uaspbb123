@@ -11,7 +11,7 @@ class SplashPage extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Colors.green, Colors.green.shade900],
+            colors: [Colors.green, Colors.green.shade900], // Gradasi sederhana untuk layar sambutan
           ),
         ),
         child: Center(
@@ -44,6 +44,7 @@ class SplashPage extends StatelessWidget {
               const SizedBox(height: 60),
               ElevatedButton(
                 onPressed: () {
+                  // Navigasi langsung ke beranda
                   Navigator.pushReplacementNamed(context, '/home');
                 },
                 style: ElevatedButton.styleFrom(

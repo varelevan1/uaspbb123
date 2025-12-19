@@ -22,6 +22,7 @@ class RecycleBinPage extends StatelessWidget {
             icon: const Icon(Icons.delete_forever),
             tooltip: 'Kosongkan Recycle Bin',
             onPressed: () async {
+              // Konfirmasi sebelum hapus permanen semua data
               final confirm = await showDialog<bool>(
                 context: context,
                 builder: (context) => AlertDialog(
@@ -60,7 +61,7 @@ class RecycleBinPage extends StatelessWidget {
         ],
       ),
       body: StreamBuilder<List<Contact>>(
-        stream: _firestoreService.getDeletedContacts(),
+        stream: _firestoreService.getDeletedContacts(), // Stream realtime untuk daftar kontak terhapus
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return Center(
@@ -165,6 +166,7 @@ class RecycleBinPage extends StatelessWidget {
                         icon: const Icon(Icons.restore, color: Colors.green),
                         tooltip: 'Pulihkan',
                         onPressed: () async {
+                          // Pulihkan ke daftar utama
                           await _firestoreService.restoreContact(contact.id);
                           if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -180,6 +182,7 @@ class RecycleBinPage extends StatelessWidget {
                         icon: const Icon(Icons.delete_forever, color: Colors.red),
                         tooltip: 'Hapus Permanen',
                         onPressed: () async {
+                          // Konfirmasi sebelum hapus permanen satu kontak
                           final confirm = await showDialog<bool>(
                             context: context,
                             builder: (context) => AlertDialog(
@@ -224,7 +227,8 @@ class RecycleBinPage extends StatelessWidget {
             },
           );
         },
-      ),      bottomNavigationBar: BottomNavigationBar(
+      ),
+      bottomNavigationBar: BottomNavigationBar(
         currentIndex: 2,
         onTap: (index) {
           if (index == 0) {
@@ -264,6 +268,7 @@ class RecycleBinPage extends StatelessWidget {
         selectedItemColor: Colors.green,
         unselectedItemColor: Colors.grey,
         type: BottomNavigationBarType.fixed,
-      ),    );
+      ),
+    );
   }
 }

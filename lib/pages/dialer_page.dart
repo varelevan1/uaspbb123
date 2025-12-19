@@ -16,6 +16,7 @@ class _DialerPageState extends State<DialerPage> {
   void _addDigit(String digit) {
     setState(() {
       if (_displayNumber.length < 15) {
+        // Batasi panjang nomor agar UI tetap rapi
         _displayNumber += digit;
       }
     });
@@ -24,6 +25,7 @@ class _DialerPageState extends State<DialerPage> {
   void _backspace() {
     setState(() {
       if (_displayNumber.isNotEmpty) {
+        // Hapus satu digit terakhir
         _displayNumber = _displayNumber.substring(0, _displayNumber.length - 1);
       }
     });
@@ -31,6 +33,7 @@ class _DialerPageState extends State<DialerPage> {
 
   void _call() {
     if (_displayNumber.isNotEmpty) {
+      // Simulasi panggilan, belum terhubung ke telepon asli
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Memanggil: $_displayNumber'),
@@ -42,6 +45,7 @@ class _DialerPageState extends State<DialerPage> {
 
   void _addContact() {
     if (_displayNumber.isNotEmpty) {
+      // Kirim nomor yang sedang diketik ke halaman tambah kontak
       Navigator.push(
         context,
         MaterialPageRoute(
@@ -49,6 +53,7 @@ class _DialerPageState extends State<DialerPage> {
         ),
       );
     } else {
+      // Ingatkan user untuk mengisi nomor dulu
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Masukkan nomor telepon terlebih dahulu'),
@@ -240,7 +245,7 @@ class _DialerPageState extends State<DialerPage> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return GestureDetector(
-      onLongPress: digit == '0' ? () => _addDigit('+') : null,
+      onLongPress: digit == '0' ? () => _addDigit('+') : null, // Long press 0 untuk memasukkan kode +
       child: Container(
         width: 70,
         height: 70,

@@ -25,7 +25,7 @@ class DetailContactPage extends StatelessWidget {
               radius: 60,
               backgroundColor: Colors.deepPurple,
               child: Text(
-                contact.name.isNotEmpty ? contact.name[0].toUpperCase() : '?',
+                contact.name.isNotEmpty ? contact.name[0].toUpperCase() : '?', // Inisial sebagai avatar sederhana
                 style: const TextStyle(
                   fontSize: 40,
                   fontWeight: FontWeight.bold,
@@ -139,6 +139,7 @@ class DetailContactPage extends StatelessWidget {
                   child: ElevatedButton.icon(
                     onPressed: () {
                       // TODO: Navigate to edit page
+                      // Placeholder: fitur edit belum tersedia
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Fitur edit akan segera tersedia'),
@@ -158,6 +159,7 @@ class DetailContactPage extends StatelessWidget {
                 Expanded(
                   child: ElevatedButton.icon(
                     onPressed: () async {
+                      // Konfirmasi sebelum soft delete ke recycle bin
                       final confirm = await showDialog<bool>(
                         context: context,
                         builder: (context) => AlertDialog(
